@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Tyršovka Inventura">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="manifest" href="./manifest.json">
+<title>Tyršovka Inventura</title>
+<style>
+:root{--bg:#090b10;--surface:#11151d;--surface2:#171e29;--surface3:#202a38;--line:#283343;--text:#f4f6fa;--muted:#9ba8b8;--accent:#e7e9ed;--green:#52d6a0;--yellow:#f2c66d;--red:#ff7777;--r:19px}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#253044 0%,var(--bg) 48%);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+button,input,select{font:inherit}button{cursor:pointer}
+header{padding:calc(15px + env(safe-area-inset-top)) 18px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12;background:#090b10eF;position:sticky;top:0;z-index:5;backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:11px}.brand img{width:43px;height:43px;border-radius:10px;object-fit:cover}.brand b{font-size:14px;letter-spacing:1.6px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:2.1px;margin-top:3px}.status{font-size:10px;color:var(--green);border:1px solid #52d6a044;padding:6px 9px;border-radius:30px}
+main{max-width:680px;margin:auto;padding:17px 15px 20px}.view{display:none}.view.active{display:block}.welcome{padding:7px 3px 17px}.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:1.7px;color:var(--muted)}h1{font-size:27px;line-height:1.12;margin:7px 0 6px;letter-spacing:-.7px}.sub{color:var(--muted);font-size:13px;line-height:1.5;margin:0}
+.hero{background:linear-gradient(135deg,#202a38,#121923);border:1px solid #ffffff17;border-radius:24px;padding:18px;box-shadow:0 12px 35px #0004}.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.hero h2{font-size:19px;margin:6px 0}.date-pill{font-size:11px;color:#dce4ee;background:#ffffff0d;border:1px solid #ffffff18;padding:7px 10px;border-radius:30px;white-space:nowrap}.progress{height:6px;background:#ffffff16;border-radius:20px;overflow:hidden;margin:16px 0 8px}.progress i{height:100%;display:block;background:linear-gradient(90deg,#52d6a0,#b8f5d9);border-radius:20px}.progressline{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.stat{background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:14px}.stat label{font-size:11px;color:var(--muted)}.stat strong{font-size:24px;display:block;margin:6px 0 1px;letter-spacing:-.5px}.stat small{color:var(--muted);font-size:10px}
+.actions{display:grid;grid-template-columns:1.15fr 1fr;gap:9px;margin:13px 0}.btn{border:0;border-radius:13px;padding:13px 14px;font-weight:700;font-size:13px;background:#f1f3f6;color:#111820;box-shadow:0 5px 16px #0002}.btn.green{background:var(--green);color:#082116}.btn.secondary{background:var(--surface2);color:var(--text);border:1px solid var(--line);box-shadow:none}.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line);box-shadow:none}.btn.danger{background:#48252d;color:#ffd9dd}.btn.full{width:100%}.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 10px}.sectionhead h2{font-size:16px;margin:0}.textbtn{background:none;border:0;color:var(--green);font-size:12px;font-weight:700;padding:8px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:15px;margin:10px 0}.cardtop{display:flex;justify-content:space-between;align-items:center}.muted{color:var(--muted)}.tiny{font-size:11px}
+.product{display:flex;align-items:center;gap:11px;background:var(--surface);border:1px solid var(--line);padding:12px;border-radius:15px;margin:8px 0;min-width:0}.prodicon{width:39px;height:39px;flex:0 0 39px;border-radius:12px;background:var(--surface3);display:grid;place-items:center;color:#e5e9ef;font-size:17px}.prodinfo{flex:1;min-width:0}.prodinfo b{font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.prodinfo small{display:block;color:var(--muted);font-size:10px;margin-top:4px;line-height:1.4}.qty{font-size:13px;font-weight:750;color:var(--green);white-space:nowrap}
+.empty{text-align:center;padding:27px 14px;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:16px;font-size:13px;line-height:1.6}
+.field{margin:12px 0}.field label{display:block;color:var(--muted);font-size:11px;margin:0 0 7px 2px}input,select{width:100%;background:#0b1018;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:13px;font-size:15px;outline:none;min-height:46px}input:focus,select:focus{border-color:var(--green)}.row{display:flex;gap:9px}.row>*{flex:1;min-width:0}.tabs{position:fixed;bottom:0;left:0;right:0;z-index:8;background:#0d121bee;backdrop-filter:blur(18px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 7px calc(8px + env(safe-area-inset-bottom))}.tab{border:0;background:none;color:#8492a5;font-size:10px;padding:5px 2px}.tab span{display:block;font-size:19px;margin-bottom:4px}.tab.active{color:var(--green)}.tab.active span{filter:drop-shadow(0 0 7px #52d6a055)}
+.modal{position:fixed;inset:0;background:#000b;display:none;align-items:flex-end;z-index:20}.modal.open{display:flex}.sheet{background:#111822;border:1px solid #ffffff19;border-bottom:0;border-radius:24px 24px 0 0;padding:19px 16px calc(22px + env(safe-area-inset-bottom));width:100%;max-height:93vh;overflow:auto;box-shadow:0 -20px 60px #0008}.sheet h2{font-size:19px;margin:2px 0 7px}.close{float:right;background:var(--surface3);border:1px solid var(--line);color:white;border-radius:10px;padding:7px 11px}.notice{padding:11px 12px;border-radius:12px;background:#1a2939;color:#bdcfe0;font-size:11px;line-height:1.5;margin:11px 0}.notice.warn{background:#3a301e;color:#ffe1a3}#reader{width:100%;min-height:210px;overflow:hidden;border-radius:15px;background:#05080d;margin:13px 0}#reader video{object-fit:cover}.quickgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:8px 0}.quickgrid .btn{padding:12px 5px}.counter{display:grid;grid-template-columns:54px 1fr 54px;gap:8px}.counter .btn{font-size:20px;padding:8px}.sectionchips{display:flex;gap:7px;overflow:auto;padding:3px 0 8px}.chip{white-space:nowrap;background:var(--surface2);border:1px solid var(--line);border-radius:30px;padding:9px 13px;color:var(--muted);font-size:11px}.chip.active{background:#dfe5ec;color:#111820;border-color:#dfe5ec;font-weight:750}.history-date{color:var(--muted);font-size:10px;margin-top:3px}.footnote{font-size:10px;color:var(--muted);line-height:1.5;margin:15px 2px}
+@media(min-width:600px){main{padding-top:25px}.hero{padding:22px}.stats{gap:14px}}
+
+.ai-fab{position:fixed;right:17px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:9;border:0;border-radius:999px;background:linear-gradient(135deg,#62e2ad,#27a978);color:#062217;padding:13px 17px;font-weight:800;box-shadow:0 9px 28px #0008;display:flex;align-items:center;gap:8px}
+.ai-fab .spark{font-size:19px}
+.chat-modal{position:fixed;inset:0;background:#000b;z-index:30;display:none;align-items:flex-end}
+.chat-modal.open{display:flex}
+.chat-sheet{width:100%;height:min(82vh,760px);background:#101822;border:1px solid #ffffff1a;border-radius:25px 25px 0 0;display:flex;flex-direction:column;overflow:hidden;padding-bottom:env(safe-area-inset-bottom)}
+.chat-head{padding:16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:11px}
+.ai-avatar{width:40px;height:40px;border-radius:13px;background:#1d563f;color:#83f0bd;display:grid;place-items:center;font-size:21px}
+.chat-head-info{flex:1}.chat-head-info b{display:block;font-size:14px}.chat-head-info small{color:var(--green);font-size:10px}
+.chat-messages{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:11px}
+.chat-msg{max-width:90%;padding:12px 13px;border-radius:16px;font-size:13px;line-height:1.55;white-space:pre-wrap}
+.chat-msg.bot{align-self:flex-start;background:#1b2735;border:1px solid #ffffff0d;border-bottom-left-radius:5px}
+.chat-msg.user{align-self:flex-end;background:#24563f;color:#f0fff7;border-bottom-right-radius:5px}.chat-msg.bot{max-width:96%}.ai-report{display:grid;gap:9px;margin-top:9px}.ai-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.ai-kpi{background:#101a25;border:1px solid #ffffff12;border-radius:12px;padding:10px}.ai-kpi b{display:block;font-size:18px;color:#8ce7ba}.ai-kpi small{font-size:10px;color:#aab8c8}.ai-section{background:#101a25;border:1px solid #ffffff12;border-radius:12px;padding:11px}.ai-section strong{display:block;font-size:12px;margin-bottom:7px}.ai-line{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid #ffffff0d;font-size:11px}.ai-line:first-of-type{border-top:0}.ai-line span:last-child{color:#8ce7ba;text-align:right;white-space:nowrap}.ai-tag{display:inline-block;font-size:9px;border-radius:20px;padding:3px 7px;background:#3a301e;color:#ffe1a3;margin-left:4px}.ai-note{font-size:10px;color:#aab8c8;line-height:1.45}.ai-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ai-actions button{border:1px solid #ffffff20;background:#1a2939;color:#dce5ef;border-radius:9px;padding:7px 9px;font-size:10px}
+.chat-suggestions{display:flex;gap:7px;overflow:auto;padding:0 13px 10px}
+.chat-suggestions button{white-space:nowrap;border:1px solid var(--line);background:#182331;color:#dce5ef;border-radius:30px;padding:8px 11px;font-size:11px}
+.chat-compose{display:flex;gap:8px;padding:10px 12px 13px;border-top:1px solid var(--line)}
+.chat-compose input{flex:1;min-width:0}
+.chat-compose button{width:48px;border:0;border-radius:12px;background:var(--green);color:#062217;font-size:18px;font-weight:800}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><img src="./apple-touch-icon.png" alt="Logo Tyršovka"><div><b>TYRŠOVKA</b><small>INVENTURA</small></div></div>
+ <span class="status">● PŘIPRAVENO</span>
+</header>
+<main>
+<section id="home" class="view active">
+ <div class="welcome"><div class="eyebrow">Provozní přehled</div><h1>Ahoj! Připraven na inventuru?</h1><p class="sub">Rychlé počítání zásob bez papírů.</p></div>
+ <div class="hero"><div class="hero-top"><div><div class="eyebrow">Aktuální inventura</div><h2 id="homeInvName">Inventura</h2><div class="tiny muted" id="homeInvDate"></div></div><span class="date-pill" id="homeStatus">Rozpracováno</span></div><div class="progress"><i id="progressBar" style="width:0%"></i></div><div class="progressline"><span id="progressText">0 produktů započítáno</span><span id="progressPercent">0 %</span></div></div>
+ <div class="stats"><div class="stat"><label>Započítané produkty</label><strong id="statCount">0</strong><small>různých položek</small></div><div class="stat"><label>Celkem kusů</label><strong id="statUnits">0</strong><small>včetně načatých lahví</small></div></div>
+ <div class="actions"><button class="btn green" onclick="openScanner()">▦ &nbsp; Skenovat kód</button><button class="btn secondary" onclick="openProduct()">＋ &nbsp; Ručně přidat</button></div>
+ <div id="stockInsights"></div><div class="sectionhead"><h2>Naposledy započítané</h2><button class="textbtn" onclick="showView('inventory')">Všechny ›</button></div><div id="recentList"></div>
+ <p class="footnote">Inventury a produkty se ukládají v tomto zařízení. První spuštění skeneru vyžaduje povolení fotoaparátu a zabezpečenou HTTPS adresu.</p>
+</section>
+<section id="inventory" class="view">
+ <div class="welcome"><div class="eyebrow">Pracovní plocha</div><div class="cardtop"><div><h1>Inventura</h1><p class="sub">Vyber část provozu a zapisuj stav zásob.</p></div><button class="btn secondary" onclick="newInventory()">＋ Nová</button></div></div>
+ <div class="card"><div class="field"><label>Název inventury</label><input id="inventoryName" placeholder="Např. Inventura leden 2027" onchange="renameInventory()"></div><div class="eyebrow">Část provozu</div><div class="sectionchips" id="areaChips"></div><div class="actions"><button class="btn green" onclick="openScanner()">▦ Skenovat</button><button class="btn secondary" onclick="openProduct()">＋ Přidat produkt</button></div></div>
+ <div class="sectionhead"><h2 id="areaTitle">Všechny produkty</h2><span class="tiny muted" id="areaCount"></span></div><div id="inventoryList"></div>
+ <div class="actions"><button class="btn secondary" onclick="exportPDF()">↓ Stáhnout PDF</button><button class="btn" onclick="finishInventory()">Dokončit inventuru</button></div>
+</section>
+<section id="products" class="view">
+ <div class="welcome"><div class="eyebrow">Databáze</div><h1>Produkty</h1><p class="sub">Uložené produkty se příště načtou okamžitě po skenu.</p></div>
+ <div class="field"><input id="productSearch" placeholder="Hledat název nebo čárový kód…" oninput="renderProducts()"></div><button class="btn green full" onclick="openProduct()">＋ Přidat nový produkt</button><div id="productList" style="margin-top:12px"></div>
+</section>
+<section id="history" class="view">
+ <div class="welcome"><div class="eyebrow">Archiv</div><h1>Historie inventur</h1><p class="sub">Starší inventury s přesným datem a možností znovu otevřít PDF.</p></div>
+ <div id="historyList"></div>
+</section>
+</main>
+<nav class="tabs"><button class="tab active" data-view="home" onclick="showView('home')"><span>⌂</span>Přehled</button><button class="tab" data-view="inventory" onclick="showView('inventory')"><span>☷</span>Inventura</button><button class="tab" data-view="products" onclick="showView('products')"><span>▣</span>Produkty</button><button class="tab" data-view="history" onclick="showView('history')"><span>◷</span>Historie</button></nav>
+
+<div class="modal" id="scannerModal"><div class="sheet"><button class="close" onclick="closeScanner()">Zavřít</button><h2>Skenovat čárový kód</h2><p class="sub">Namiř zadní kameru na EAN kód. Po rozpoznání se načte automaticky.</p><div id="reader"></div><div class="field"><label>Čárový kód zadat ručně</label><div class="row"><input id="manualBarcode" inputmode="numeric" placeholder="EAN / UPC"><button class="btn green" onclick="lookupBarcode(document.getElementById('manualBarcode').value)">Načíst</button></div></div><div id="scanStatus" class="notice">Čekám na kameru…</div></div></div>
+<div class="modal" id="productModal"><div class="sheet"><button class="close" onclick="closeProduct()">Zavřít</button><h2 id="productModalTitle">Nový produkt</h2><p class="sub">Stačí název, velikost a část provozu. Kód zůstane uložený pro příště.</p><input type="hidden" id="editId"><div class="field"><label>Čárový kód</label><input id="pBarcode" inputmode="numeric" placeholder="EAN / UPC"></div><div class="field"><label>Název produktu *</label><input id="pName" placeholder="Např. Tonic 0,2 l"></div><div class="row"><div class="field"><label>Jednotka inventury</label><select id="pUnit" onchange="toggleSizeField()"><option value="l">Litry (l)</option><option value="ks">Kusy (ks)</option></select></div><div class="field"><label>Část provozu</label><select id="pArea"><option>BAR</option><option>SKLAD</option><option>KUCHYNĚ</option><option>RESTAURACE</option><option>OSTATNÍ</option></select></div></div>
+<div class="field" id="sizeField"><label>Objem jednoho plného balení (l)</label><input id="pSize" type="number" min="0" step="0.001" placeholder="Např. 0,7"></div>
+<div class="field"><label>Upozornit, když zásoba klesne pod (nepovinné)</label><input id="pMinimum" type="number" min="0" step="0.01" placeholder="Např. 2,5"></div>
+<button class="btn green full" onclick="saveProduct()">Uložit produkt</button><div class="notice">Název lze automaticky dohledat podle čárového kódu. Velikost vždy zkontroluj podle etikety.</div></div></div>
+<div class="modal" id="countModal"><div class="sheet"><button class="close" onclick="closeCount()">Zavřít</button><div class="eyebrow">Započítání produktu</div><h2 id="countTitle" style="margin-top:6px">Produkt</h2><p id="countMeta" class="sub"></p><input type="hidden" id="countId"><div id="countFields"></div><div class="field"><label>Poznámka (nepovinné)</label><input id="countNote" placeholder="Např. spodní police"></div><div class="card"><div class="eyebrow">Celkový stav</div><h2 id="countTotal" style="font-size:26px;margin:7px 0">0 ks</h2><div id="countLitres" class="tiny muted"></div></div><button class="btn green full" onclick="saveCount()">Uložit a pokračovat</button></div></div>
+
+
+<button class="ai-fab" onclick="openAIChat()"><span class="spark">✦</span> Tyršovka AI</button>
+<div class="chat-modal" id="aiModal" onclick="if(event.target===this)closeAIChat()">
+ <div class="chat-sheet">
+  <div class="chat-head">
+   <div class="ai-avatar">✦</div>
+   <div class="chat-head-info"><b>Tyršovka AI</b><small>SKLADOVÝ ASISTENT · ANALÝZA DAT</small></div>
+   <button class="close" onclick="closeAIChat()">Zavřít</button>
+  </div>
+  <div class="chat-messages" id="aiMessages"></div>
+  <div class="chat-suggestions">
+   <button onclick="askAI('Čeho máme málo?')">Čeho máme málo?</button>
+   <button onclick="askAI('Co bych měla objednat?')">Co objednat?</button>
+   <button onclick="askAI('Co se nejvíc spotřebovává?')">Co se spotřebovává?</button>
+   <button onclick="askAI('Připrav přehled pro manažerku')">Report</button><button onclick="askAI('Co ještě není započítané?')">Kontrola úplnosti</button>
+  </div>
+  <div style="padding:8px 12px;border-top:1px solid #ffffff12;display:flex;justify-content:space-between;align-items:center;gap:8px">
+  <span id="aiConnectionStatus" style="font-size:10px;color:#aab8c8">Lokální režim · API nenastaveno</span>
+  <button onclick="openAISettings()" style="border:1px solid #ffffff22;background:#1a2939;color:#dce5ef;border-radius:9px;padding:7px 10px;font-size:10px">⚙ Připojení AI</button>
+</div>
+<div id="aiSettings" style="display:none;padding:12px;border-top:1px solid #ffffff12;background:#101722;gap:8px">
+  <div style="font-size:12px;font-weight:700">Připojení k Tyršovka AI 3.0</div>
+  <div style="font-size:10px;color:#aab8c8;line-height:1.45">Zadej adresu svého zabezpečeného serveru a přístupový token. OpenAI API klíč patří pouze na server, nikdy sem.</div>
+  <input id="aiEndpoint" placeholder="https://tvuj-server.example.com/api/chat" style="width:100%;padding:10px;border-radius:9px;background:#0b111a;color:#fff;border:1px solid #ffffff22;font-size:12px">
+  <input id="aiAccessToken" type="password" placeholder="Přístupový token aplikace" style="width:100%;padding:10px;border-radius:9px;background:#0b111a;color:#fff;border:1px solid #ffffff22;font-size:12px">
+  <div style="display:flex;gap:7px"><button onclick="saveAISettings()" style="flex:1;padding:9px;border-radius:9px;background:#287b58;color:white;border:0">Uložit připojení</button><button onclick="testAIConnection()" style="padding:9px;border-radius:9px;background:#263447;color:white;border:0">Otestovat</button></div>
+</div>
+<div class="chat-compose"><input id="aiInput" placeholder="Napiš zprávu…" onkeydown="if(event.key==='Enter')sendAIMessage()"><button onclick="sendAIMessage()">➤</button></div>
+ </div>
+</div>
+
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script>
+'use strict';
+const STORE='tyrsovka-inventura-v3';
+const AREAS=['VŠE','BAR','SKLAD','KUCHYNĚ','RESTAURACE','OSTATNÍ'];
+let state;
+try{state=JSON.parse(localStorage.getItem(STORE)||'null')}catch(e){state=null}
+// Migrate products and saved inventory from the previous SCAN STOCK prototype.
+if(!state){
+ try{
+  const old=JSON.parse(localStorage.getItem('scan-stock-v1')||'null');
+  if(old&&Array.isArray(old.products)&&Array.isArray(old.inventories)){
+   const products=old.products.map(p=>({id:p.id,barcode:p.barcode||'',name:p.name||'Neznámý produkt',size:p.size?String(p.size).replace('.',',')+' l':'',area:({Alkohol:'BAR',Víno:'BAR',Pivo:'BAR',Nealko:'BAR',Potraviny:'KUCHYNĚ'}[p.category]||'OSTATNÍ')}));
+   state={products,inventories:old.inventories,current:old.current||null};
+  }
+ }catch(e){}
+}
+if(!state||!Array.isArray(state.products)||!Array.isArray(state.inventories))state={products:[],inventories:[],current:null};
+let selectedArea='VŠE',scanner=null,scanLocked=false;
+const $=id=>document.getElementById(id);
+const uid=()=> 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number(n||0).toLocaleString('cs-CZ',{maximumFractionDigits:2});
+function packSize(p){let raw=p?.size;if(typeof raw==='number')return raw;let text=String(raw??'').trim().replace(',','.');let n=parseFloat(text);if(!Number.isFinite(n))return 0;if(/\bml\b/i.test(text))n/=1000;return n;}
+function persist(){try{localStorage.setItem(STORE,JSON.stringify(state))}catch(e){alert('V zařízení není dost místa pro uložení dat.')}renderAll()}
+function current(){return state.inventories.find(x=>x.id===state.current)}
+function ensureInventory(){let x=current();if(!x){x={id:uid(),name:'Inventura '+new Date().toLocaleDateString('cs-CZ'),date:new Date().toISOString(),updated:new Date().toISOString(),items:{},done:false};state.inventories.unshift(x);state.current=x.id;try{localStorage.setItem(STORE,JSON.stringify(state))}catch(e){}}return x}
+function stamp(x){return new Date(x).toLocaleString('cs-CZ',{dateStyle:'short',timeStyle:'short'})}
+function showView(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.view===id));renderAll()}
+function productMeta(p){let u=p.unit||'l';return [u==='l'?(p.size?fmt(packSize(p))+' l':'Objem neuveden'):'Počítání v kusech',p.area||'OSTATNÍ'].join(' · ')}
+function itemAmount(p,v){if(v&&v.amount!==undefined)return Number(v.amount)||0;if((p.unit||'l')==='ks')return Number(v?.whole)||0;return (Number(v?.whole)||0)*(packSize(p))+(Number(v?.partial)||0)/100*(packSize(p))}
+function displayAmount(p,v){return fmt(itemAmount(p,v))+' '+(p.unit||'l')}
+function toggleSizeField(){$('sizeField').style.display=$('pUnit').value==='l'?'block':'none'}
+function productRow(p,qty,click=''){return `<div class="product" ${click?`onclick="${click}"`:''}><div class="prodicon">▣</div><div class="prodinfo"><b>${esc(p.name)}</b><small>${esc(productMeta(p))}</small></div>${qty!==undefined?`<div class="qty">${esc(qty)}</div>`:''}</div>`}
+function renderAll(){
+ const inv=ensureInventory(),entries=Object.entries(inv.items||{}),units=entries.reduce((a,[id,v])=>{let p=state.products.find(x=>x.id===id);return a+(p?itemAmount(p,v):0)},0);
+ $('homeInvName').textContent=inv.name;$('homeInvDate').textContent='Založeno '+stamp(inv.date);$('homeStatus').textContent=inv.done?'Dokončeno':'Rozpracováno';
+ $('statCount').textContent=entries.length;$('statUnits').textContent=fmt(units);
+ const pct=state.products.length?Math.min(100,Math.round(entries.length/state.products.length*100)):0;$('progressBar').style.width=pct+'%';$('progressText').textContent=entries.length+' / '+state.products.length+' produktů';$('progressPercent').textContent=pct+' %';
+ $('inventoryName').value=inv.name;renderRecent();renderAreaChips();renderInventory();renderProducts();renderHistory();renderInsights();
+}
+function renderInsights(){let inv=current(),rows=[];for(let p of state.products){let v=inv.items[p.id];if(!v)continue;let amount=itemAmount(p,v),unit=p.unit||'l',min=Number(p.minimum),reason='';if(p.minimum!==''&&p.minimum!==undefined&&Number.isFinite(min)&&amount<=min)reason='Pod nastaveným minimem '+fmt(min)+' '+unit;let previous=state.inventories.filter(x=>x.id!==inv.id&&new Date(x.date)<new Date(inv.date)&&x.done&&x.items&&x.items[p.id]).sort((a,b)=>new Date(b.date)-new Date(a.date))[0];if(!reason&&previous){let before=itemAmount(p,previous.items[p.id]);if(before>0&&amount<=before*0.25)reason='Zůstává méně než čtvrtina oproti minulé inventuře ('+fmt(before)+' '+unit+')';}if(reason)rows.push({p,amount,unit,reason});}let el=$('stockInsights');if(!rows.length){el.innerHTML='';return}el.innerHTML=`<div class="card" style="border-color:#f2c66d55"><div class="cardtop"><b>⚠ Chytré upozornění – zkontrolovat zásoby</b><span class="tiny muted">${rows.length} položek</span></div>${rows.map(x=>`<div class="product"><div class="prodicon">!</div><div class="prodinfo"><b>${esc(x.p.name)}</b><small>Zbývá ${fmt(x.amount)} ${x.unit} · ${esc(x.reason)}</small></div><span class="qty" style="color:var(--yellow)">Dochází</span></div>`).join('')}</div>`}
+function renderRecent(){let inv=current(),items=Object.entries(inv.items||{}).slice(-4).reverse();$('recentList').innerHTML=items.length?items.map(([id,v])=>{let p=state.products.find(x=>x.id===id);return p?productRow(p,displayAmount(p,v),`openCount('${id}')`):''}).join(''):'<div class="empty">Zatím tu nic není.<br>Začni naskenováním první lahve.</div>'}
+function renderAreaChips(){$('areaChips').innerHTML=AREAS.map(a=>`<button class="chip ${selectedArea===a?'active':''}" onclick="setArea('${a}')">${a}</button>`).join('');}
+function setArea(a){selectedArea=a;renderAreaChips();renderInventory()}
+function renderInventory(){let inv=current(),all=Object.entries(inv.items||{}).map(([id,v])=>({p:state.products.find(x=>x.id===id),v})).filter(x=>x.p),list=selectedArea==='VŠE'?all:all.filter(x=>(x.p.area||'OSTATNÍ')===selectedArea);$('areaTitle').textContent=selectedArea==='VŠE'?'Všechny produkty':selectedArea;$('areaCount').textContent=list.length+' položek';$('inventoryList').innerHTML=list.length?list.map(({p,v})=>productRow(p,displayAmount(p,v),`openCount('${p.id}')`)).join(''):'<div class="empty">V této části zatím nejsou započítané produkty.</div>'}
+function renderProducts(){let q=($('productSearch').value||'').toLowerCase();let list=state.products.filter(p=>(p.name+' '+p.barcode).toLowerCase().includes(q));$('productList').innerHTML=list.length?list.map(p=>`<div class="product" onclick="editProduct('${p.id}')"><div class="prodicon">▣</div><div class="prodinfo"><b>${esc(p.name)}</b><small>${esc(productMeta(p))}${p.minimum!==undefined&&p.minimum!==''?' · Minimum '+esc(p.minimum)+' '+(p.unit||'l'):''}</small></div><button class="textbtn" onclick="event.stopPropagation();openCount('${p.id}')">＋</button></div>`).join(''):'<div class="empty">Zatím nemáš uložené produkty.</div>'}
+function renderHistory(){let list=state.inventories.slice().sort((a,b)=>new Date(b.date)-new Date(a.date));$('historyList').innerHTML=list.length?list.map(x=>`<div class="card"><div class="cardtop"><div><b>${esc(x.name)}</b><div class="history-date">${stamp(x.date)} · ${Object.keys(x.items||{}).length} produktů · ${x.done?'Dokončeno':'Rozpracováno'}</div></div><span class="date-pill">${x.done?'HOTOVO':'ROZPRAC.'}</span></div><div class="actions"><button class="btn secondary" onclick="openHistorical('${x.id}')">Otevřít</button><button class="btn ghost" onclick="exportPDF('${x.id}')">PDF ↓</button></div></div>`).join(''):'<div class="empty">Historie se zobrazí po založení první inventury.</div>'}
+function openHistorical(id){if(!state.inventories.some(x=>x.id===id))return;state.current=id;persist();showView('inventory')}
+function openProduct(){['editId','pBarcode','pName','pSize','pMinimum'].forEach(id=>$(id).value='');$('pUnit').value='l';$('pArea').value=selectedArea==='VŠE'?'BAR':selectedArea;$('productModalTitle').textContent='Nový produkt';toggleSizeField();$('productModal').classList.add('open')}
+function closeProduct(){$('productModal').classList.remove('open')}
+function editProduct(id){let p=state.products.find(x=>x.id===id);if(!p)return;openProduct();$('productModalTitle').textContent='Upravit produkt';$('editId').value=id;$('pBarcode').value=p.barcode||'';$('pName').value=p.name;$('pSize').value=packSize(p)||'';$('pArea').value=p.area||'OSTATNÍ';$('pUnit').value=p.unit||'l';$('pMinimum').value=p.minimum??'';toggleSizeField()}
+function saveProduct(){let name=$('pName').value.trim(),barcode=$('pBarcode').value.trim();if(!name){alert('Vyplň název produktu.');return}let id=$('editId').value||uid();let p={id,barcode,name,size:$('pUnit').value==='l'?(Number($('pSize').value)||0):0,unit:$('pUnit').value,minimum:$('pMinimum').value===''?'':Number($('pMinimum').value),area:$('pArea').value};let byCode=barcode&&state.products.find(x=>x.barcode===barcode&&x.id!==id);if(byCode){if(!confirm('Tento čárový kód už má produkt '+byCode.name+'. Aktualizovat existující produkt?'))return;id=byCode.id;p.id=id;let ix=state.products.findIndex(x=>x.id===id);state.products[ix]=p}else{let ix=state.products.findIndex(x=>x.id===id);if(ix>=0)state.products[ix]=p;else state.products.push(p)}closeProduct();persist()}
+function openCount(id){let p=state.products.find(x=>x.id===id);if(!p)return;let v=current().items[id]||{amount:0};$('countId').value=id;$('countTitle').textContent=p.name;$('countMeta').textContent=productMeta(p);if((p.unit||'l')==='l'){let amount=itemAmount(p,v),size=packSize(p),full=size?Math.floor((amount+0.000001)/size):0,loose=size?Math.max(0,amount-full*size):amount;$('countFields').innerHTML=`<div class="field"><label>Plná balení (${size?fmt(size)+' l / lahev':'objem balení není nastaven'})</label><div class="counter"><button class="btn secondary" onclick="adjustFull(-1)">−</button><input id="countFull" type="number" min="0" step="1" inputmode="numeric" value="${full}"><button class="btn secondary" onclick="adjustFull(1)">＋</button></div></div><div class="field"><label>Načaté / volné množství (litry)</label><input id="countLoose" type="number" min="0" step="0.01" inputmode="decimal" value="${loose.toFixed(2)}" placeholder="Např. 0,35"></div>`;}else{$('countFields').innerHTML=`<div class="field"><label>Počet kusů</label><div class="counter"><button class="btn secondary" onclick="adjustPieces(-1)">−</button><input id="countPieces" type="number" min="0" step="1" inputmode="numeric" value="${itemAmount(p,v)}"><button class="btn secondary" onclick="adjustPieces(1)">＋</button></div></div>`;}$('countNote').value=v.note||'';updateCountPreview();$('countModal').classList.add('open')}
+function closeCount(){$('countModal').classList.remove('open')}
+function adjustFull(d){$('countFull').value=Math.max(0,(Number($('countFull').value)||0)+d);updateCountPreview()}
+function adjustPieces(d){$('countPieces').value=Math.max(0,(Number($('countPieces').value)||0)+d);updateCountPreview()}
+function updateCountPreview(){let id=$('countId').value,p=state.products.find(x=>x.id===id);if(!p)return;let amount;if((p.unit||'l')==='l'){amount=Math.max(0,Number($('countFull')?.value)||0)*(packSize(p))+Math.max(0,Number($('countLoose')?.value)||0);$('countTotal').textContent=fmt(amount)+' l';$('countLitres').textContent=(packSize(p))?'Plná lahev: '+fmt(p.size)+' l · načaté množství se zadává přímo v litrech':'Zadej celkový objem v litrech.';}else{amount=Math.max(0,Math.floor(Number($('countPieces')?.value)||0));$('countTotal').textContent=fmt(amount)+' ks';$('countLitres').textContent='Počítání v jednotlivých kusech.';}}
+function saveCount(){let id=$('countId').value,p=state.products.find(x=>x.id===id);if(!p)return;let amount;if((p.unit||'l')==='l')amount=Math.max(0,Number($('countFull').value)||0)*(packSize(p))+Math.max(0,Number($('countLoose').value)||0);else amount=Math.max(0,Math.floor(Number($('countPieces').value)||0));current().items[id]={amount,note:$('countNote').value.trim()};current().updated=new Date().toISOString();closeCount();persist()}
+function renameInventory(){current().name=$('inventoryName').value.trim()||'Inventura';current().updated=new Date().toISOString();persist()}
+function newInventory(){if(!confirm('Založit novou inventuru? Současná zůstane v historii.'))return;let x={id:uid(),name:'Inventura '+new Date().toLocaleDateString('cs-CZ'),date:new Date().toISOString(),updated:new Date().toISOString(),items:{},done:false};state.inventories.unshift(x);state.current=x.id;persist();showView('inventory')}
+function finishInventory(){let x=current();if(!Object.keys(x.items||{}).length){alert('Nejdřív započítej alespoň jeden produkt.');return}if(confirm('Označit inventuru jako dokončenou?')){x.done=true;x.updated=new Date().toISOString();persist();showView('history')}}
+function exportPDF(id){let inv=state.inventories.find(x=>x.id===id)||current();let entries=Object.entries(inv.items||{}).map(([pid,v])=>({p:state.products.find(x=>x.id===pid),v})).filter(x=>x.p);let totalL=entries.filter(x=>(x.p.unit||'l')==='l').reduce((a,x)=>a+itemAmount(x.p,x.v),0),totalK=entries.filter(x=>(x.p.unit||'l')==='ks').reduce((a,x)=>a+itemAmount(x.p,x.v),0);let rows=entries.map(x=>`<tr><td>${esc(x.p.name)}</td><td>${esc(x.p.area||'')}</td><td>${esc(displayAmount(x.p,x.v))}</td></tr>`).join('');let w=window.open('','_blank');if(!w){alert('Safari zablokovalo nové okno. Povol vyskakovací okna nebo zkus tlačítko znovu.');return}w.document.write(`<!doctype html><html lang="cs"><head><meta charset="utf-8"><title>${esc(inv.name)}</title><style>body{font:13px Arial;color:#172033;padding:25px}h1{font-size:22px}p{color:#536174}table{width:100%;border-collapse:collapse;margin-top:20px}th,td{border:1px solid #ccd3dc;padding:9px;text-align:left}th{background:#edf1f5}.sum{margin:15px 0;padding:12px;background:#f1f5f9}@page{size:A4;margin:13mm}
+.ai-fab{position:fixed;right:17px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:9;border:0;border-radius:999px;background:linear-gradient(135deg,#62e2ad,#27a978);color:#062217;padding:13px 17px;font-weight:800;box-shadow:0 9px 28px #0008;display:flex;align-items:center;gap:8px}
+.ai-fab .spark{font-size:19px}
+.chat-modal{position:fixed;inset:0;background:#000b;z-index:30;display:none;align-items:flex-end}
+.chat-modal.open{display:flex}
+.chat-sheet{width:100%;height:min(82vh,760px);background:#101822;border:1px solid #ffffff1a;border-radius:25px 25px 0 0;display:flex;flex-direction:column;overflow:hidden;padding-bottom:env(safe-area-inset-bottom)}
+.chat-head{padding:16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:11px}
+.ai-avatar{width:40px;height:40px;border-radius:13px;background:#1d563f;color:#83f0bd;display:grid;place-items:center;font-size:21px}
+.chat-head-info{flex:1}.chat-head-info b{display:block;font-size:14px}.chat-head-info small{color:var(--green);font-size:10px}
+.chat-messages{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:11px}
+.chat-msg{max-width:90%;padding:12px 13px;border-radius:16px;font-size:13px;line-height:1.55;white-space:pre-wrap}
+.chat-msg.bot{align-self:flex-start;background:#1b2735;border:1px solid #ffffff0d;border-bottom-left-radius:5px}
+.chat-msg.user{align-self:flex-end;background:#24563f;color:#f0fff7;border-bottom-right-radius:5px}.chat-msg.bot{max-width:96%}.ai-report{display:grid;gap:9px;margin-top:9px}.ai-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.ai-kpi{background:#101a25;border:1px solid #ffffff12;border-radius:12px;padding:10px}.ai-kpi b{display:block;font-size:18px;color:#8ce7ba}.ai-kpi small{font-size:10px;color:#aab8c8}.ai-section{background:#101a25;border:1px solid #ffffff12;border-radius:12px;padding:11px}.ai-section strong{display:block;font-size:12px;margin-bottom:7px}.ai-line{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid #ffffff0d;font-size:11px}.ai-line:first-of-type{border-top:0}.ai-line span:last-child{color:#8ce7ba;text-align:right;white-space:nowrap}.ai-tag{display:inline-block;font-size:9px;border-radius:20px;padding:3px 7px;background:#3a301e;color:#ffe1a3;margin-left:4px}.ai-note{font-size:10px;color:#aab8c8;line-height:1.45}.ai-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ai-actions button{border:1px solid #ffffff20;background:#1a2939;color:#dce5ef;border-radius:9px;padding:7px 9px;font-size:10px}
+.chat-suggestions{display:flex;gap:7px;overflow:auto;padding:0 13px 10px}
+.chat-suggestions button{white-space:nowrap;border:1px solid var(--line);background:#182331;color:#dce5ef;border-radius:30px;padding:8px 11px;font-size:11px}
+.chat-compose{display:flex;gap:8px;padding:10px 12px 13px;border-top:1px solid var(--line)}
+.chat-compose input{flex:1;min-width:0}
+.chat-compose button{width:48px;border:0;border-radius:12px;background:var(--green);color:#062217;font-size:18px;font-weight:800}
+</style></head><body><h1>TYRŠOVKA – INVENTURA</h1><p><b>${esc(inv.name)}</b><br>Datum: ${stamp(inv.date)}</p><div class="sum">Započítané položky: ${entries.length} &nbsp; | &nbsp; Celkem tekutin: ${fmt(totalL)} l &nbsp; | &nbsp; Celkem kusů: ${fmt(totalK)} ks</div><table><thead><tr><th>Produkt</th><th>Část provozu</th><th>Celkové množství</th></tr></thead><tbody>${rows}</tbody></table><p>Vytvořeno aplikací Tyršovka Inventura.</p><script>window.onload=()=>setTimeout(()=>window.print(),350)<\/script></body></html>`);w.document.close()}
+let scannerLibPromise=null;
+function loadScannerLib(){if(window.Html5Qrcode)return Promise.resolve();if(scannerLibPromise)return scannerLibPromise;scannerLibPromise=new Promise((resolve,reject)=>{let sc=document.createElement('script');sc.src='https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js';sc.onload=resolve;sc.onerror=()=>reject(new Error('Nepodařilo se načíst knihovnu skeneru.'));document.head.appendChild(sc)});return scannerLibPromise}
+async function openScanner(){$('scannerModal').classList.add('open');$('scanStatus').textContent='Spouštím kameru…';$('manualBarcode').value='';scanLocked=false;try{await loadScannerLib();scanner=new Html5Qrcode('reader');await scanner.start({facingMode:'environment'},{fps:12,qrbox:{width:270,height:140},formatsToSupport:[Html5QrcodeSupportedFormats.EAN_13,Html5QrcodeSupportedFormats.EAN_8,Html5QrcodeSupportedFormats.UPC_A,Html5QrcodeSupportedFormats.UPC_E,Html5QrcodeSupportedFormats.CODE_128]},code=>{if(!scanLocked){scanLocked=true;handleScannedCode(code)}},()=>{});$('scanStatus').textContent='Kamera běží. Jakmile rozpozná kód, produkt se automaticky načte.'}catch(e){$('scanStatus').textContent='Kameru nelze spustit. Otevři web přes HTTPS a povol Safari přístup ke kameře. '+(e.message||'')}}
+async function stopScanner(){if(scanner){let s=scanner;scanner=null;try{if(s.isScanning)await s.stop()}catch(e){}try{s.clear()}catch(e){}}}
+async function closeScanner(){scanLocked=true;await stopScanner();$('scannerModal').classList.remove('open')}
+async function handleScannedCode(code){$('scanStatus').textContent='Rozpoznán kód '+code+'. Načítám…';if(navigator.vibrate)navigator.vibrate(60);await stopScanner();$('scannerModal').classList.remove('open');await lookupBarcode(code)}
+async function lookupBarcode(code){code=String(code||'').trim();if(!code)return;let existing=state.products.find(p=>p.barcode===code);if(existing){openCount(existing.id);return}openProduct();$('pBarcode').value=code;$('productModalTitle').textContent='Vyhledávám produkt…';try{let ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),6500);let r=await fetch('https://world.openfoodfacts.org/api/v2/product/'+encodeURIComponent(code)+'.json',{signal:ctl.signal});clearTimeout(timer);let j=await r.json(),d=j.product;$('productModalTitle').textContent=j.status===1&&d?'Produkt nalezen':'Nový produkt';if(j.status===1&&d){$('pName').value=d.product_name_cs||d.product_name||d.generic_name||'';let qty=String(d.product_quantity||'').replace(',','.');let unit=(d.product_quantity_unit||'').toLowerCase();if(qty){let n=Number(qty);if(unit==='ml'||unit==='g')n=n/1000;$('pSize').value=n||'';$('pUnit').value='l';toggleSizeField();}let cats=(d.categories_tags||[]).join(' ');$('pArea').value=/beers|beer|pivo/.test(cats)?'BAR':'OSTATNÍ';}else{$('pName').focus();alert('Kód byl rozpoznán, ale veřejná databáze produkt nenašla. Doplň název a ulož ho – příště se načte okamžitě.')}}catch(e){$('productModalTitle').textContent='Nový produkt';$('pName').focus();alert('Kód byl rozpoznán. Online vyhledávání není dostupné, doplň název ručně.')}}
+
+let aiStarted=false;
+function openAIChat(){$('aiModal').classList.add('open');if(!aiStarted){aiStarted=true;addAIMessage('bot','Ahoj! Jsem Tyršovka AI 3.0. 🧠\\n\\nJsem připravená analyzovat sklad, inventury a historii. Pokud připojíš zabezpečený server, budu odpovídat pomocí skutečného modelu OpenAI. Zatím můžeš testovat lokální analytiku.');}updateAIStatus();setTimeout(()=>$('aiInput').focus(),120)}
+function closeAIChat(){$('aiModal').classList.remove('open')}
+function addAIMessage(who,text){let el=document.createElement('div');el.className='chat-msg '+who;if(who==='bot'&&typeof text==='string'&&text.startsWith('<AIHTML>'))el.innerHTML=text.slice(8);else el.textContent=text;$('aiMessages').appendChild(el);$('aiMessages').scrollTop=$('aiMessages').scrollHeight}
+function askAI(text){$('aiInput').value=text;sendAIMessage()}
+function getAIConfig(){return {endpoint:localStorage.getItem('tyrsovka_ai_endpoint')||'',token:localStorage.getItem('tyrsovka_ai_token')||''}}
+function openAISettings(){$('aiSettings').style.display=$('aiSettings').style.display==='grid'?'none':'grid';let c=getAIConfig();$('aiEndpoint').value=c.endpoint;$('aiAccessToken').value=c.token}
+function updateAIStatus(){let c=getAIConfig(),el=$('aiConnectionStatus');if(c.endpoint&&c.token){el.textContent='Server nakonfigurován · OpenAI přes zabezpečené API';el.style.color='#8ce7ba'}else{el.textContent='Lokální režim · API nenastaveno';el.style.color='#aab8c8'}}
+function saveAISettings(){let endpoint=$('aiEndpoint').value.trim(),token=$('aiAccessToken').value.trim();if(endpoint&&!/^https:\/\/|^http:\/\/localhost/.test(endpoint)){alert('Použij HTTPS adresu serveru (lokálně může být localhost).');return}localStorage.setItem('tyrsovka_ai_endpoint',endpoint);localStorage.setItem('tyrsovka_ai_token',token);updateAIStatus();alert('Nastavení připojení uloženo v tomto zařízení.')}
+function inventoryContext(){let inv=current(),products=state.products.map(p=>{let v=inv.items?.[p.id];return {id:p.id,name:p.name,area:p.area||'OSTATNÍ',unit:p.unit||'l',packSize:packSize(p),minimum:p.minimum??null,counted:!!v,amount:v?itemAmount(p,v):null}});let history=state.inventories.filter(x=>x.done).slice(-5).map(x=>({name:x.name,date:x.date,items:state.products.map(p=>({name:p.name,unit:p.unit||'l',amount:x.items?.[p.id]?itemAmount(p,x.items[p.id]):null}))}));return {inventory:{name:inv.name,date:inv.date,done:!!inv.done},products,history}}
+async function sendAIMessage(){let q=$('aiInput').value.trim();if(!q)return;$('aiInput').value='';addAIMessage('user',q);let c=getAIConfig();if(!c.endpoint||!c.token){setTimeout(()=>addAIMessage('bot','<AIHTML>'+answerStockQuestion(q)+'</div><div class="ai-note">Lokální analytický režim. Pro skutečný model OpenAI otevři ⚙ Připojení AI a nastav server. API klíč se zadává pouze do serverového prostředí.</div>'),120);return}
+let wait=document.createElement('div');wait.className='chat-msg bot';wait.textContent='Přemýšlím nad inventurou…';$('aiMessages').appendChild(wait);$('aiMessages').scrollTop=$('aiMessages').scrollHeight;
+try{let response=await fetch(c.endpoint,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+c.token},body:JSON.stringify({message:q,context:inventoryContext()})});let data=await response.json();wait.remove();if(!response.ok)throw new Error(data.error||'Server vrátil chybu '+response.status);addAIMessage('bot',data.answer||'Server nevrátil textovou odpověď.')}catch(e){wait.remove();addAIMessage('bot','Nepodařilo se spojit s AI serverem: '+e.message+'\\n\\nZkontroluj adresu serveru, přístupový token a internetové připojení.')}
+}
+async function testAIConnection(){let c={endpoint:$('aiEndpoint').value.trim(),token:$('aiAccessToken').value.trim()};if(!c.endpoint||!c.token){alert('Doplň adresu serveru a přístupový token.');return}try{let r=await fetch(c.endpoint.replace(/\/api\/chat\/?$/,'/health'),{headers:{'Authorization':'Bearer '+c.token}});let d=await r.json();alert(r.ok?'Spojení se serverem funguje. '+(d.status||''):'Server odpověděl chybou.')}catch(e){alert('Spojení se nezdařilo: '+e.message)}}
+
+function getStockRows(){let inv=current();return state.products.map(p=>{let v=inv.items?.[p.id];if(!v)return null;return {p,amount:itemAmount(p,v),unit:p.unit||'l'}}).filter(Boolean)}
+function previousInventory(inv){return state.inventories.filter(x=>x.id!==inv.id&&x.done&&new Date(x.date)<new Date(inv.date)).sort((a,b)=>new Date(b.date)-new Date(a.date))[0]||null}
+function lowStockRows(){let inv=current(),rows=[];for(let p of state.products){let v=inv.items?.[p.id];if(!v)continue;let amount=itemAmount(p,v),unit=p.unit||'l',minimum=p.minimum,reasons=[];if(minimum!==''&&minimum!==undefined&&Number.isFinite(Number(minimum))&&amount<=Number(minimum))reasons.push('pod minimem');let prev=previousInventory(inv);if(prev&&prev.items?.[p.id]){let before=itemAmount(p,prev.items[p.id]);if(before>0&&amount<=before*.25)reasons.push('výrazný pokles proti minulé inventuře')}if(reasons.length)rows.push({p,amount,unit,minimum:Number(minimum),reasons});}return rows}
+function aiCard(title,body){return '<div class="ai-section"><strong>'+title+'</strong>'+body+'</div>'}
+function aiLine(left,right){return '<div class="ai-line"><span>'+esc(left)+'</span><span>'+esc(right)+'</span></div>'}
+function answerStockQuestion(q){
+ const text=q.toLowerCase(),inv=current(),rows=getStockRows(),low=lowStockRows(),prev=previousInventory(inv);
+ if(!rows.length)return 'V aktuální inventuře zatím nejsou započítané žádné produkty. Nejdřív naskenuj zboží nebo ho přidej ručně a pak ti připravím analýzu.';
+ const liters=rows.filter(x=>x.unit==='l').reduce((a,x)=>a+x.amount,0),pieces=rows.filter(x=>x.unit==='ks').reduce((a,x)=>a+x.amount,0);
+ const areas=[...new Set(state.products.map(p=>p.area||'OSTATNÍ'))].sort();
+ const areaRows=areas.map(a=>({area:a,count:rows.filter(x=>(x.p.area||'OSTATNÍ')===a).length})).filter(x=>x.count).sort((a,b)=>b.count-a.count);
+ const uncounted=state.products.filter(p=>!inv.items?.[p.id]);
+ const comparison=[];
+ if(prev){for(let p of state.products){let a=inv.items?.[p.id],b=prev.items?.[p.id];if(!a||!b)continue;let now=itemAmount(p,a),before=itemAmount(p,b),diff=before-now;if(diff>0)comparison.push({p,diff,unit:p.unit||'l',before,now,pct:before?Math.round(diff/before*100):0});}comparison.sort((a,b)=>b.pct-a.pct)}
+ const wrap=(intro,sections,note='')=>'<div>'+esc(intro)+'</div><div class="ai-report">'+sections.join('')+'</div>'+(note?'<div class="ai-note" style="margin-top:8px">'+esc(note)+'</div>':'');
+ if(/report|manaž|souhrn|přehled|stav skladu|stav zásob|komplet|všechny zásoby/.test(text)){
+  return wrap('Souhrn inventury „'+inv.name+'“ · '+stamp(inv.date),[
+   '<div class="ai-kpis"><div class="ai-kpi"><b>'+rows.length+'</b><small>započítané produkty</small></div><div class="ai-kpi"><b>'+low.length+'</b><small>upozornění</small></div><div class="ai-kpi"><b>'+fmt(liters)+' l</b><small>tekutiny celkem</small></div><div class="ai-kpi"><b>'+fmt(pieces)+' ks</b><small>kusy celkem</small></div></div>',
+   aiCard('Rozložení podle provozu',areaRows.map(x=>aiLine(x.area,x.count+' položek')).join('')||'<span class="ai-note">Bez dat.</span>'),
+   aiCard('Kontrola úplnosti',aiLine('Nezapočítané produkty',uncounted.length+' z '+state.products.length)+aiLine('Stav inventury',inv.done?'Dokončená':'Rozpracovaná'))
+  ],'Součet litrů a kusů je oddělený. Přehled vychází pouze z uložených dat v tomto zařízení.');
+ }
+ if(/málo|doch[aá]z|objedn|dopln|minimum|nízk/.test(text)){
+  if(!low.length)return wrap('Nenašla jsem automatické upozornění na nízkou zásobu.',[aiCard('Co to znamená','U započítaných produktů není překročené nastavené minimum ani zjištěn pokles na čtvrtinu proti minulé dokončené inventuře.'),aiCard('Doporučený další krok','Nastav minimální zásoby v katalogu. Bez nich nedokážu spolehlivě určit, co je pro provoz málo.')]);
+  let items=low.map(x=>{let gap=Number.isFinite(x.minimum)?Math.max(0,x.minimum-x.amount):null;return aiLine(x.p.name,fmt(x.amount)+' '+x.unit+(gap!==null?' · do minima chybí '+fmt(gap)+' '+x.unit:''))}).join('');
+  return wrap('Našla jsem '+low.length+' položek k prověření.',[aiCard('Nízké zásoby',items),aiCard('Co doporučuji','Zkontrolovat fyzický stav, případné dodávky a nastavení minima. U položek s vyplněným minimem uvádím pouze rozdíl do tohoto minima – nikoli automaticky správné objednací množství.')],'Doporučení není objednávka. Cílovou zásobu, dodací lhůtu a velikost objednávky zatím aplikace nezná.');
+ }
+ if(/spotřeb|rychl|porovn|minul|pokles|rozdíl|změn/.test(text)){
+  if(!prev)return wrap('Zatím nemám s čím porovnávat.',[aiCard('Co potřebuji','Dokonči alespoň jednu starší inventuru a následně aktuální inventuru. Pak porovnám společně započítané produkty.')]);
+  if(!comparison.length)return wrap('Nenašla jsem žádné produkty s poklesem mezi oběma inventurami.',[aiCard('Porovnávané inventury',aiLine('Starší',prev.name+' · '+stamp(prev.date))+aiLine('Aktuální',inv.name+' · '+stamp(inv.date)))]);
+  return wrap('Největší procentuální poklesy mezi inventurami:',[aiCard('Produkty s poklesem',comparison.slice(0,8).map(x=>aiLine(x.p.name,'−'+x.pct+' % ('+fmt(x.before)+' → '+fmt(x.now)+' '+x.unit+')')).join(''))],'Pokles zásoby není automaticky spotřeba. Může v něm být příjem, přesun, odpis nebo rozdíl v počítání.');
+ }
+ if(/bar|sklad|kuchyň|restaur|část|provoz/.test(text)){
+  let area=areas.find(a=>text.includes(a.toLowerCase()))||null;
+  if(area){let list=rows.filter(x=>(x.p.area||'OSTATNÍ')===area);return wrap('Přehled části provozu: '+area,[aiCard('Započítané produkty',list.length?list.map(x=>aiLine(x.p.name,fmt(x.amount)+' '+x.unit)).join(''):'V této části nejsou započítané produkty.'),aiCard('Upozornění',low.filter(x=>(x.p.area||'OSTATNÍ')===area).length+' položek k prověření')]);}
+  return wrap('Přehled jednotlivých částí provozu:',[aiCard('Počet započítaných produktů',areaRows.map(x=>aiLine(x.area,x.count+' položek')).join(''))]);
+ }
+ if(/nezapoč|chyb|kontrol|kompletn/.test(text)){
+  return wrap('Kontrola úplnosti inventury:',[aiCard('Dosud nezapočítané produkty',uncounted.length?uncounted.slice(0,15).map(p=>aiLine(p.name,p.area||'OSTATNÍ')).join(''):'Všechny produkty z katalogu jsou započítané.'),aiCard('Stav',aiLine('Započítáno',rows.length)+aiLine('Nezapočítáno',uncounted.length))]);
+ }
+ if(/pomoc|umíš|co všechno|co umíš/.test(text)){
+  return wrap('Umím analyzovat data, která jsou uložená v této inventuře.',[aiCard('Rychlé analýzy',aiLine('Nízké zásoby','„Co máme objednat?“')+aiLine('Srovnání','„Co nejvíc kleslo?“')+aiLine('Provoz','„Ukaž BAR“')+aiLine('Úplnost','„Co ještě není započítané?“')+aiLine('Report','„Připrav přehled pro manažerku“'))],'Jsem zatím lokální analytický asistent s pravidly, nikoli připojený generativní AI model.');
+ }
+ return wrap('Rozumím otázce, ale potřebuji ji trochu upřesnit.',[aiCard('Zkus se zeptat například',aiLine('Objednávky','Co máme objednat?')+aiLine('Spotřeba','Co nejvíc kleslo?')+aiLine('Část provozu','Ukaž BAR.')+aiLine('Úplnost','Co ještě není započítané?')+aiLine('Report','Připrav přehled pro manažerku.'))],'Odpovídám z aktuální inventury a uložené historie. Nemám přístup k účetnictví ani skutečným dodávkám.');
+}
+
+function init(){ensureInventory();renderAll()}
+init();
+if('serviceWorker' in navigator && location.protocol==='https:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script>
+</body></html>
